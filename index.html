@@ -84,7 +84,7 @@
     <header>
       <div class="nav-bar">
         <div class="wrap">
-          <a class="logo" href="#top" aria-label="Aleksa Piljević home">
+          <a class="logo" href="index.html" aria-label="Aleksa Piljević home">
             <img src="logo.svg" width="64" height="41" alt="" />
             <img src="logo-dark.svg" width="64" height="41" alt="" />
           </a>
@@ -190,10 +190,10 @@
           <svg aria-hidden="true"><use href="#star" /></svg>Selected work
         </h2>
         <div class="filters" role="group" aria-label="Filter projects"></div></div>
-        <div class="grid"></div>
+        <div class="grid" id="project-grid"></div>
 <noscript><p>Selected work includes JetASAP, Keramika Jovanović and Breeze Airways. <a href="media/Aleksa-Piljevic.pdf">View CV</a></p></noscript>
-        <button class="more" aria-expanded="false">
-          Show more projects <b>+</b>
+        <button class="more" aria-controls="project-grid" aria-expanded="false">
+          Show more projects <b aria-hidden="true">+</b>
         </button>
       </section>
       <section id="expertise">

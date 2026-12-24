@@ -1,4 +1,5 @@
 const $ = (selector) => document.querySelector(selector);
+if (location.protocol !== "file:") $("header .logo").href = "./";
 
 // Assemble the address only on activation, keeping it out of the DOM.
 function openEmail() {
@@ -379,6 +380,7 @@ const filters = Object.keys(categories).map((key) => {
   button.innerHTML = `${key} <span>${matching(key).length}</span>`;
   button.onclick = () => {
     if (category === key) return;
+    stopExpansion();
     category = key;
     expanded = false;
     renderWork(true);
@@ -409,16 +411,56 @@ function renderWork(animate = false) {
   });
   if (visible.length % 2) visible.at(-1).button.classList.add("unpaired");
   more.hidden = category !== "All";
+  updateMoreLabel();
+}
+function updateMoreLabel() {
   more.setAttribute("aria-expanded", expanded);
-  more.innerHTML = expanded
-    ? "Show fewer projects <b>−</b>"
-    : "Show more projects <b>+</b>";
+  more.firstChild.textContent = expanded ? "Show fewer projects " : "Show more projects ";
+}
+
+let expansion;
+let followFrame;
+function stopExpansion() {
+  cancelAnimationFrame(followFrame);
+  expansion?.cancel();
+  expansion = null;
+  grid.classList.remove("resizing");
 }
 more.onclick = () => {
+  const start = grid.getBoundingClientRect().height;
+  const buttonY = more.getBoundingClientRect().top;
+  stopExpansion();
   expanded = !expanded;
-  renderWork();
+  if (expanded || motion.matches) renderWork();
+  else updateMoreLabel();
+
   if (expanded) entries[4].button.focus({ preventScroll: true });
-  else more.scrollIntoView({ block: "center" });
+  if (motion.matches) {
+    if (!expanded) more.scrollIntoView({ block: "center", behavior: "instant" });
+    return;
+  }
+
+  // The first four cards stay in place in both the one- and two-column layouts.
+  const bounds = grid.getBoundingClientRect();
+  const end = expanded ? bounds.height :
+    Math.max(...entries.slice(0, 4).map(({button}) => button.getBoundingClientRect().bottom)) - bounds.top;
+  grid.classList.add("resizing");
+  expansion = grid.animate([{ height: start + "px" }, { height: end + "px" }], {
+    duration: 320, easing: "cubic-bezier(.25,.8,.25,1)", fill: "both"
+  });
+  // Follow the collapsing list instead of jumping past the next section.
+  function followButton() {
+    window.scrollBy({ top: more.getBoundingClientRect().top - buttonY, behavior: "instant" });
+    followFrame = requestAnimationFrame(followButton);
+  }
+  if (!expanded) followButton();
+  expansion.onfinish = () => {
+    if (!expanded) {
+      renderWork();
+      followButton();
+    }
+    stopExpansion();
+  };
 };
 renderWork();
 
