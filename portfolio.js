@@ -476,10 +476,16 @@ function showEntry(entry, direction = 0) {
   $("#details p").textContent = story;
   $("#project-role").textContent = roles[file] || "Website development";
   $("#project-highlights").textContent = highlights[file];
-  const shot = $("#details img");
+  // Request the full screenshot only when the visitor opens its project.
+  const shot = new Image();
+  shot.draggable = false;
+  shot.decoding = "async";
+  shot.fetchPriority = "high";
   shot.src = "media/" + file + ".webp";
   shot.alt = name + " website";
-  $(".project-image").style.backgroundColor = color;
+  const frame = $("#details .project-image");
+  frame.replaceChildren(shot);
+  frame.style.backgroundColor = color;
   link.hidden = !url;
   if (url) link.href = url;
   else link.removeAttribute("href");
