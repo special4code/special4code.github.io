@@ -57,7 +57,7 @@
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <svg hidden style="display: none" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" hidden style="display: none" xmlns="http://www.w3.org/2000/svg">
       <symbol id="day" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="4" />
         <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1" />
@@ -89,19 +89,22 @@
             <img src="logo-dark.svg" width="64" height="41" alt="" />
           </a>
           <nav aria-label="Main">
+<button id="menu-toggle" hidden aria-label="Open navigation" aria-expanded="false" aria-controls="section-links">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+<div id="section-links">
             <a href="#work">Work</a><a href="#expertise">Expertise</a
             ><a href="#about">About</a
             ><a href="media/Aleksa-Piljevic.pdf" target="_blank" rel="noopener"
-              >CV <svg><use href="#arrow" /></svg
+              >CV <svg aria-hidden="true"><use href="#arrow" /></svg
             ></a>
-            <button id="commands" aria-label="Search projects and commands" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k">
-              <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            </div><button id="commands" aria-label="Search projects and commands" aria-haspopup="dialog" aria-keyshortcuts="Meta+k Control+k">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
               <kbd>⌘ K</kbd>
             </button>
             <button id="theme" aria-label="Toggle dark theme">
-              <svg class="moon">
+              <svg aria-hidden="true" class="moon">
                 <path d="M21 14A9.2 9.2 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z" /></svg
-              ><svg class="sun">
+              ><svg aria-hidden="true" class="sun">
                 <circle cx="12" cy="12" r="4" />
                 <path
                   d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"
@@ -118,7 +121,7 @@
           <div class="location">
             <span class="avatar"
               ><img
-                src="media/avatar.webp"
+                src="media/small/avatar.webp" srcset="media/small/avatar.webp 1x, media/avatar.webp 3x"
                 width="46"
                 height="46"
                 alt="Aleksa Piljević" /></span
@@ -129,8 +132,7 @@
           </div>
           <h1>Aleksa<br />Piljević<span>.</span></h1>
           <p>
-            I’m a <strong>full-stack web developer</strong> with 12+ years of
-            experience building web apps, APIs, and custom WordPress sites.
+            <strong>Full-stack web developer</strong> with 12+ years of experience building web apps, APIs and custom WordPress sites.
           </p>
           <div class="actions">
             <button type="button" class="pill" data-email>
@@ -143,7 +145,7 @@
               aria-label="GitHub"
               target="_blank"
               rel="noopener"
-              ><svg
+              ><svg aria-hidden="true"
                 class="brand"
                 role="img"
                 viewBox="0 0 24 24"
@@ -161,7 +163,7 @@
               aria-label="LinkedIn"
               target="_blank"
               rel="noopener"
-              ><svg class="brand" viewBox="0 0 24 24">
+              ><svg aria-hidden="true" class="brand" viewBox="0 0 24 24">
                 <path
                   d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.86-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.33V9h3.42v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z"
                 /></svg
@@ -170,12 +172,12 @@
         </div>
         <div class="art">
           <canvas width="1100" height="1000" tabindex="0" aria-label="3D artwork. Drag or use the left and right arrows to rotate. Press Home to reset."></canvas>
-          <button id="pause-art" aria-label="Pause animation"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/><path d="M8 5 18 12 8 19Z"/></svg></button>
+          <button id="pause-art" aria-label="Pause animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/><path d="M8 5 18 12 8 19Z"/></svg></button>
           <button id="shuffle" aria-label="Shuffle artwork">
             <span>Shuffle</span
-            ><svg class="curve" viewBox="0 0 56 23">
+            ><svg aria-hidden="true" class="curve" viewBox="0 0 56 23">
               <path d="M2 8Q21 29 52 4m-11 1 12-2-3 11" /></svg
-            ><svg class="random">
+            ><svg aria-hidden="true" class="random">
               <path
                 d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"
               />
@@ -183,12 +185,13 @@
           </button>
         </div>
       </div>
-      <section id="work">
+      <section id="work"><div class="work-tools">
         <h2>
-          <svg><use href="#star" /></svg>Selected work
+          <svg aria-hidden="true"><use href="#star" /></svg>Selected work
         </h2>
-        <div class="filters" role="group" aria-label="Filter projects"></div>
+        <div class="filters" role="group" aria-label="Filter projects"></div></div>
         <div class="grid"></div>
+<noscript><p>Selected work includes JetASAP, Keramika Jovanović and Breeze Airways. <a href="media/Aleksa-Piljevic.pdf">View CV</a></p></noscript>
         <button class="more" aria-expanded="false">
           Show more projects <b>+</b>
         </button>
@@ -204,10 +207,7 @@
                 <path d="M7 6 1 12l6 6M17 6l6 6-6 6M14 3l-4 18" /></svg
               >Full-stack development
             </h3>
-            <p>
-              I build web apps with Laravel, MySQL and React, from the first
-              database tables to the production release.
-            </p>
+            <p>I build web apps with Laravel, MySQL and React, from schema design to launch.</p>
           </div>
           <div>
             <h3>
@@ -217,11 +217,7 @@
                 /></svg
               >AI & automation
             </h3>
-            <p>
-              I connect the tools teams already use and bring AI into repetitive
-              tasks, keeping people in control of decisions that need a human
-              review.
-            </p>
+            <p>I automate routine tasks with AI and keep decisions that need judgment in human hands.</p>
           </div>
           <div>
             <h3>
@@ -231,10 +227,7 @@
                 /></svg
               >Software architecture & APIs
             </h3>
-            <p>
-              I design REST APIs and data models so web apps, mobile clients and
-              third-party services can share the same information.
-            </p>
+            <p>I design REST APIs and data models shared by mobile apps, websites and third-party tools.</p>
           </div>
           <div>
             <h3>
@@ -242,10 +235,7 @@
                 <path d="M2 4h20v16H2zM2 9h20M9 9v11" /></svg
               >UI/UX & frontend
             </h3>
-            <p>
-              I refine forms, navigation and layouts in React and Next.js so
-              people can finish everyday tasks with fewer steps on any screen.
-            </p>
+            <p>I simplify forms and navigation in React and Next.js so everyday tasks take fewer steps.</p>
           </div>
           <div>
             <h3>
@@ -255,11 +245,7 @@
                 /></svg
               >WordPress & eCommerce
             </h3>
-            <p>
-              I develop custom themes, plugins and online stores, including
-              product catalogs and payment integrations that fit how each
-              business sells.
-            </p>
+            <p>I build custom themes, plugins and stores with product catalogs and payment integrations.</p>
           </div>
           <div>
             <h3>
@@ -269,74 +255,66 @@
                 /></svg
               >Performance & optimization
             </h3>
-            <p>
-              I trace slow requests from the browser to the database, then tune
-              queries, reduce unnecessary API calls and trim page weight.
-            </p>
+            <p>I trace slow requests, tune database queries and cut redundant API calls.</p>
           </div>
         </div>
-        <p class="aviation">
-          <strong>Aviation.</strong> I’m currently working on the FlySAFE platform.
-          I’ve built charter search tools for JetASAP, web and mobile apps for
-          Sparrow Jets and the careers page for Breeze Airways. I’ve also worked
-          with pilots like Merryl Tengesdal and Shaesta Waiz to share their
-          stories through personal websites.
-        </p>
+        <div class="flight"><p class="aviation">
+          <strong>Aviation.</strong> I’m working on FlySAFE. Past projects include JetASAP’s charter search, apps for Sparrow Jets and the Breeze Airways careers page.</p><button type="button" id="aviation-work">View aviation projects <svg aria-hidden="true"><use href="#arrow" /></svg></button></div>
         <div class="technologies" role="group" aria-label="Technologies and tools">
           <!-- SVG marks from Simple Icons -->
           <button type="button" aria-label="PHP">
-            <img src="media/tech/php.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/php.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">PHP</span>
           </button>
           <button type="button" aria-label="Laravel">
-            <img src="media/tech/laravel.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/laravel.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">Laravel</span>
           </button>
           <button type="button" aria-label="MySQL">
-            <img src="media/tech/mysql.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/mysql.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">MySQL</span>
           </button>
           <button type="button" aria-label="JavaScript">
-            <img src="media/tech/javascript.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/javascript.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">JavaScript</span>
           </button>
           <button type="button" aria-label="React">
-            <img src="media/tech/react.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/react.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">React</span>
           </button>
           <button type="button" aria-label="Next.js">
-            <img src="media/tech/nextdotjs.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/nextdotjs.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">Next.js</span>
           </button>
           <button type="button" aria-label="Node.js">
-            <img src="media/tech/nodedotjs.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/nodedotjs.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">Node.js</span>
           </button>
           <button type="button" aria-label="WordPress">
-            <img src="media/tech/wordpress.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/wordpress.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">WordPress</span>
           </button>
           <button type="button" aria-label="Tailwind CSS">
-            <img src="media/tech/tailwindcss.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/tailwindcss.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">Tailwind CSS</span>
           </button>
           <button type="button" aria-label="Sass">
-            <img src="media/tech/sass.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/sass.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">Sass</span>
           </button>
           <button type="button" aria-label="Git">
-            <img src="media/tech/git.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/git.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">Git</span>
           </button>
           <button type="button" aria-label="Figma">
-            <img src="media/tech/figma.svg" width="32" height="32" alt="" />
+            <img loading="lazy" src="media/tech/figma.svg" width="32" height="32" alt="" />
             <span aria-hidden="true">Figma</span>
           </button>
         </div>
       </section>
       <section id="about">
         <h2>
-          <svg><use href="#star" /></svg>About me
+          <svg aria-hidden="true"><use href="#star" /></svg>About me
         </h2>
         <div class="bio">
           <img
@@ -363,7 +341,7 @@
               my time between playing guitar, hiking and growing fruit.
             </p>
             <a class="pill" href="media/Aleksa-Piljevic.pdf" download
-              >Download CV ↓</a
+              >Download CV <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a
             >
           </div>
         </div>
@@ -380,7 +358,7 @@
             <figcaption>Garrett</figcaption>
           </figure>
           <figure>
-            <blockquote>I've worked with him multiple times and every time is a great experience. High-quality work, open to feedback and very quick turnaround.</blockquote>
+            <blockquote>I’ve worked with him multiple times and every time is a great experience. High-quality work, open to feedback and very quick turnaround.</blockquote>
             <figcaption>Matt</figcaption>
           </figure>
         </div>
@@ -399,7 +377,7 @@
     </main>
     <footer class="wrap">
       <span>© <span id="year"></span> Aleksa Piljević</span>
-      <a href="#top">Back to top ↑</a>
+      <a href="#top">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
     </footer>
     <dialog id="details" aria-labelledby="project">
       <div class="project-head">
@@ -412,7 +390,7 @@
         </button>
       </div>
       <div id="project-body">
-        <div class="project-image"><img alt="" draggable="false" /></div>
+        <div class="project-image"><img src="media/thumbs/kj.webp" loading="lazy" alt="" draggable="false" /></div>
         <div class="project-copy">
           <small class="meta"></small>
           <h2 id="project" aria-live="polite"></h2>
@@ -421,7 +399,7 @@
             <div><dt>My role</dt><dd id="project-role"></dd></div>
             <div><dt>Project highlights</dt><dd id="project-highlights"></dd></div>
           </dl>
-          <a class="visit" hidden target="_blank" rel="noopener noreferrer">Visit website <svg><use href="#arrow" /></svg></a>
+          <a class="visit" hidden target="_blank" rel="noopener noreferrer">Visit website <svg aria-hidden="true"><use href="#arrow" /></svg></a>
         </div>
       </div>
       <div class="project-controls">
@@ -441,7 +419,7 @@
     </dialog>
     <dialog id="palette" aria-label="Quick actions">
       <div class="query">
-        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input autofocus type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" aria-label="Search projects and commands" placeholder="Search projects and commands" />
         <button aria-label="Close search">Esc</button>
       </div>

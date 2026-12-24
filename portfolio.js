@@ -353,8 +353,11 @@ const entries = projects.map(([name, file, role, year, color, story, url]) => {
   button.setAttribute("aria-haspopup", "dialog");
   const metadata = [role, aviationProjects.has(file) && "Aviation", year]
     .filter(Boolean)
-    .join(" · ");
-  button.innerHTML = `<span class="frame" style="--color:${color}"><img src="media/thumbs/${file}.webp" decoding="async" loading="lazy" alt=""></span><span class="label">${name}<svg><use href="#arrow"/></svg></span><small>${metadata}</small>`;
+    .join(" / ");
+  const preview = ["kj","merryl","ffg","lilo"].includes(file)
+    ? `srcset="media/small/thumbs-${file}.webp 520w, media/thumbs/${file}.webp 760w" sizes="(max-width:760px) 77vw, 510px"`
+    : "";
+  button.innerHTML = `<span class="frame" style="--color:${color}"><img width="760" height="536" ${preview} src="media/thumbs/${file}.webp" decoding="async" loading="lazy" alt=""></span><span class="label">${name}<svg><use href="#arrow"/></svg></span><small>${metadata}</small>`;
   grid.append(button);
   const entry = {
     name,
@@ -627,3 +630,48 @@ window.addEventListener("resize", updateHeader);
 window.addEventListener("pageshow", updateHeader);
 new ResizeObserver(updateHeader).observe($("main"));
 updateHeader();
+
+$("#aviation-work").addEventListener("click",()=>{
+ const aviation=filters[Object.keys(categories).indexOf("Aviation")];
+ aviation.click();
+ aviation.focus({preventScroll:true});
+ $("#work").scrollIntoView({behavior:motion.matches?"instant":"smooth"});
+});
+
+// Keep the full navigation in reach on compact screens.
+const menuToggle = $("#menu-toggle");
+const sectionLinks = $("#section-links");
+const narrowHeader = matchMedia("(max-width: 580px)");
+function setNavigation(open) {
+  menuToggle.hidden = !narrowHeader.matches;
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute(
+    "aria-label",
+    open ? "Close navigation" : "Open navigation",
+  );
+  sectionLinks.hidden = narrowHeader.matches && !open;
+}
+menuToggle.onclick = () => setNavigation(sectionLinks.hidden);
+narrowHeader.addEventListener("change", () => setNavigation(false));
+document.addEventListener("click", (e) => {
+  if (narrowHeader.matches && !menuToggle.contains(e.target))
+    setNavigation(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (
+    e.key === "Escape" &&
+    menuToggle.getAttribute("aria-expanded") === "true"
+  ) {
+    setNavigation(false);
+    menuToggle.focus();
+  }
+});
+document.addEventListener("focusin", (e) => {
+  if (
+    narrowHeader.matches &&
+    e.target !== menuToggle &&
+    !sectionLinks.contains(e.target)
+  )
+    setNavigation(false);
+});
+setNavigation(false);
