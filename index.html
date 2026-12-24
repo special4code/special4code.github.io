@@ -90,9 +90,10 @@
             experience building web apps, APIs, and custom WordPress sites.
           </p>
           <div class="actions">
-            <a class="pill" href="mailto:aleksa.piljevic@gmail.com"
-              ><svg><use href="#mail" /></svg>aleksa.piljevic@gmail.com</a
-            >
+            <button type="button" class="pill" data-email>
+              <svg aria-hidden="true"><use href="#mail" /></svg>
+              <span>Get in touch</span>
+            </button>
             <a
               class="circle"
               href="https://github.com/special4code"
@@ -324,9 +325,11 @@
       </section>
     </main>
     <footer class="wrap">
-      <a href="mailto:aleksa.piljevic@gmail.com"
-        >aleksa.piljevic@gmail.com <svg><use href="#arrow" /></svg></a
-      ><a href="#top">Back to top ↑</a>
+      <button type="button" data-email>
+        <span>Let's talk</span>
+        <svg aria-hidden="true"><use href="#arrow" /></svg>
+      </button>
+      <a href="#top">Back to top ↑</a>
     </footer>
     <dialog aria-labelledby="project">
       <button class="circle close" aria-label="Close project">×</button>

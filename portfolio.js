@@ -1,4 +1,16 @@
 const $ = (selector) => document.querySelector(selector);
+
+// Assemble the address only on activation, keeping it out of the DOM.
+function openEmail() {
+  const address = ["civejlip.askela", "moc.liamg"]
+    .map((part) => Array.from(part).reverse().join(""))
+    .join("@");
+  window.location.assign("mailto:" + address);
+}
+for (const button of document.querySelectorAll("[data-email]")) {
+  button.addEventListener("click", openEmail);
+}
+
 const clock = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Belgrade",
   hour: "2-digit",

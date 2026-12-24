@@ -706,19 +706,3 @@ dialog .visit:hover {
   .technologies button:nth-child(4n+1) span { left: 0; }
   .technologies button:nth-child(4n) span { right: 0; }
 }
-
-@media (max-width: 389px) {
-  .actions .pill svg {
-    display: none;
-  }
-  .actions .pill {
-    padding-inline: 9px;
-    font-size: 13px;
-  }
-  .actions .circle {
-    flex-shrink: 0;
-  }
-  footer.wrap {
-    flex-wrap: wrap;
-  }
-}
