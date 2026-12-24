@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404 - Page not found | Aleksa Piljević</title>
+    <script>
+      if (location.protocol !== "file:") {
+        const base = document.createElement("base");
+        base.href = "/";
+        document.head.append(base);
+      }
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "light";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="favicon.svg" />
+    <script defer src="art.js"></script>
+  </head>
+  <body class="missing">
+    <main class="wrap hero">
+      <div>
+        <a class="logo" href="index.html" aria-label="Aleksa Piljević home">
+          <img src="logo.svg" width="64" height="41" alt="" />
+          <img src="logo-dark.svg" width="64" height="41" alt="" />
+        </a>
+        <h1>Page not<br />found<span>.</span></h1>
+        <p>
+          This link may be out of date. You can still explore my work or get in
+          touch from the homepage.
+        </p>
+        <a class="pill" href="index.html">← Back to portfolio</a>
+      </div>
+      <div class="art">
+        <canvas
+          data-404
+          width="1100"
+          height="1000"
+          tabindex="0"
+          aria-label="404. 3D artwork. Drag or use the left and right arrows to rotate. Press Home to reset."
+        ></canvas>
+        <button id="pause-art" aria-label="Pause animation">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 6v12M15 6v12" />
+            <path d="M8 5 18 12 8 19Z" />
+          </svg>
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://special4code.github.io/sitemap.xml

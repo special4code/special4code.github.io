@@ -18,7 +18,11 @@ const clock = new Intl.DateTimeFormat("en-GB", {
   timeZoneName: "short",
 });
 function updateTime() {
-  $("time").textContent = clock.format(new Date());
+  const now = new Date();
+  const hour = Number(clock.formatToParts(now).find(part => part.type === "hour").value);
+  $("time").textContent = clock.format(now);
+  $(".local-time use").setAttribute("href", hour >= 6 && hour < 18 ? "#day" : "#night");
+  $("#year").textContent = now.getFullYear();
 }
 updateTime();
 setInterval(updateTime, 10000);
@@ -264,7 +268,7 @@ const aviationProjects = new Set([
   "merryl", "ffg", "lilo", "theresa", "blaze", "ld", "shaesta",
   "irisjets", "sparrow_jets", "jetasap", "breeze", "aero",
 ]);
-const dialog = $("dialog");
+const dialog = $("#details");
 projects.sort(([, , , yearA], [, , , yearB]) => yearB - yearA);
 projects.forEach(([name, file, role, year, color, story, url], i) => {
   const button = document.createElement("button");
@@ -272,14 +276,14 @@ projects.forEach(([name, file, role, year, color, story, url], i) => {
   button.hidden = i >= 4;
   button.setAttribute("aria-haspopup", "dialog");
   const metadata = [role, aviationProjects.has(file) && "Aviation", year].filter(Boolean).join(" · ");
-  button.innerHTML = `<span class="frame" style="--color:${color}"><img src="media/${file}.webp" loading="lazy" alt=""></span><span class="label">${name}<svg><use href="#arrow"/></svg></span><small>${metadata}</small>`;
+  button.innerHTML = `<span class="frame" style="--color:${color}"><img src="media/thumbs/${file}.webp" decoding="async" loading="lazy" alt=""></span><span class="label">${name}<svg><use href="#arrow"/></svg></span><small>${metadata}</small>`;
   button.onclick = () => {
     $("#project").textContent = name;
-    $("dialog small").textContent = metadata;
-    $("dialog p").textContent = story;
-    $("dialog img").src = "media/" + file + ".webp";
-    $("dialog img").alt = name + " website";
-    const link = $("dialog .visit");
+    $("#details small").textContent = metadata;
+    $("#details p").textContent = story;
+    $("#details img").src = "media/" + file + ".webp";
+    $("#details img").alt = name + " website";
+    const link = $("#details .visit");
     link.hidden = !url;
     if (url) link.href = url;
     else link.removeAttribute("href");
@@ -312,182 +316,39 @@ $(".more").onclick = function () {
   else this.scrollIntoView({ block: "center" });
 };
 
-// The glyphs share a local coordinate system centered on the canvas.
-const canvas = $("canvas"),
-  ctx = canvas.getContext("2d");
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const glyphs = [
-  new Path2D(
-    "M-395 210 L-235 -210 H-92 L64 210 H-52 L-78 131 H-251 L-279 210 Z M-222 41 H-107 L-163 -123 Z M64 210 V-210 H240 C450 -210 450 85 242 85 H174 V210 Z M174 -116 V-9 H235 C310 -9 310 -116 235 -116 Z",
-  ),
-  new Path2D(
-    "M-172 -174 L-395 -36 V36 L-172 174 V64 L-291 0 L-172 -64 Z M-125 235 L35 -235 H131 L-29 235 Z M172 -174 L395 -36 V36 L172 174 V64 L291 0 L172 -64 Z",
-  ),
-  new Path2D(
-    "M-355 211 L-188 -211 H-30 L140 211 H15 L-15 127 H-206 L-236 211 Z M-173 31 H-49 L-111 -123 Z M100 -211 H248 C466 -211 466 81 248 81 H211 L177 -12 H242 C315 -12 315 -118 242 -118 H135 Z",
-  ),
-];
-let choice = 0,
-  x = 0,
-  y = 0,
-  tx = 0,
-  ty = 0,
-  frame = 0,
-  hover = false,
-  phase = 0;
-function draw() {
-  const css = getComputedStyle(canvas);
-  const ink = css.getPropertyValue("--blue"),
-    paper = css.getPropertyValue("--bg");
-  ctx.clearRect(0, 0, 1100, 1000);
-  ctx.save();
-  ctx.translate(550 + 18 * x, 500 + 15 * y + 8 * phase);
-  ctx.rotate(-0.28 + 0.09 * x + 0.038 * phase);
-  ctx.strokeStyle = ink;
-  ctx.fillStyle = ink;
-  function orbit(front) {
-    ctx.save();
-    ctx.rotate(-0.32 + 0.13 * y);
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(
-      0,
-      0,
-      532,
-      158 + 45 * y,
-      0,
-      front ? 0 : Math.PI,
-      front ? Math.PI : 2 * Math.PI,
-    );
-    ctx.stroke();
-    const a = (front ? 0.18 : 1.22) * Math.PI + phase * 0.48 + x * 0.35;
-    ctx.beginPath();
-    ctx.arc(
-      532 * Math.cos(a),
-      (158 + 45 * y) * Math.sin(a),
-      front ? 15 : 10,
-      0,
-      Math.PI * 2,
-    );
-    ctx.fill();
-    ctx.restore();
-  }
-  orbit(false);
-  // Slice the monogram in depth, changing projection with pointer position.
-  const shape = glyphs[choice];
-  ctx.save();
-  ctx.transform(
-    0.96 - 0.06 * x,
-    -0.06 + 0.08 * y,
-    -0.24 + 0.08 * x,
-    1 - 0.06 * y,
-    0,
-    0,
-  );
-  const dx = 106 - 54 * x,
-    dy = 148 - 54 * y + 12 * phase;
-  ctx.lineJoin = "round";
-  for (let i = 30; i >= 0; i--) {
-    const z = i / 30 - 0.5;
-    ctx.save();
-    ctx.translate(z * dx, z * dy);
-    ctx.fillStyle = paper;
-    ctx.fill(shape, "evenodd");
-    ctx.lineWidth = i ? 2.35 : 4;
-    ctx.stroke(shape);
-    if (!i) {
-      ctx.clip(shape, "evenodd");
-      ctx.lineWidth = 1.65;
-      ctx.beginPath();
-      for (let k = -700; k < 700; k += 10) {
-        ctx.moveTo(k - 140, 250);
-        ctx.lineTo(k + 140, -250);
-      }
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-  ctx.restore();
-  orbit(true);
-  for (const [sx, sy, r] of [
-    [-323, -349, 37],
-    [256, 362, 26],
-    [-247, -376, 10],
-  ]) {
-    ctx.save();
-    ctx.translate(sx - 22 * x, sy - 22 * y);
-    ctx.rotate(0.3 + 0.5 * phase);
-    ctx.beginPath();
-    ctx.moveTo(0, -r);
-    for (let i = 0; i < 4; i++) {
-      ctx.quadraticCurveTo(0, 0, r, 0);
-      ctx.rotate(Math.PI / 2);
-    }
-    ctx.fill();
-    ctx.restore();
-  }
-  ctx.restore();
-}
-let last = 0,
-  elapsed = 0;
-function animate(now) {
-  const dt = Math.min(50, now - last);
-  last = now;
-  if (motion.matches) {
-    x = y = tx = ty = phase = 0;
-    hover = false;
-  }
-  const ease = 1 - Math.exp(-dt / 105);
-  x += (tx - x) * ease;
-  y += (ty - y) * ease;
-  elapsed = hover ? elapsed + dt * 0.001 : 0;
-  phase += (Math.sin(elapsed * 1.6) - phase) * ease;
-  draw();
-  frame =
-    hover || Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(phase) > 0.002
-      ? requestAnimationFrame(animate)
-      : 0;
-}
-function point(e) {
-  if (motion.matches) return;
-  const rect = canvas.getBoundingClientRect();
-  tx = (2 * (e.clientX - rect.left)) / rect.width - 1;
-  ty = (2 * (e.clientY - rect.top)) / rect.height - 1;
-  hover = true;
-  if (!frame) frame = requestAnimationFrame(animate);
-}
-function release() {
-  tx = ty = 0;
-  hover = false;
-}
-canvas.onpointerenter = canvas.onpointermove = point;
-canvas.onpointerleave = canvas.onpointercancel = release;
-canvas.onpointerup = (e) => {
-  if (e.pointerType !== "mouse") release();
-};
-window.addEventListener("blur", release);
-draw();
-$("#shuffle").onclick = () => {
-  choice = (choice + 1) % glyphs.length;
-  draw();
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-    canvas.animate(
-      [
-        { opacity: 0.3, scale: 0.9 },
-        { opacity: 1, scale: 1 },
-      ],
-      { duration: 350, easing: "ease-out" },
-    );
-};
 const root = document.documentElement;
-$("#theme").setAttribute("aria-pressed", root.dataset.theme === "dark");
-$("#theme").onclick = function () {
+const themeButton = $("#theme");
+const favicon = $('link[rel="icon"]');
+let iconTimer;
+function updateBrand(animate) {
+  const dark = root.dataset.theme === "dark";
+  const colors = getComputedStyle(root);
+  const ink = colors.getPropertyValue("--ink").trim();
+  const blue = colors.getPropertyValue("--blue").trim();
+  themeButton.setAttribute("aria-pressed", dark);
+  $('meta[name="theme-color"]').content = colors.getPropertyValue("--bg").trim();
+  clearTimeout(iconTimer);
+  const radii = animate && !motion.matches ? [1, 3.5, 2.5] : [2.5];
+  function frame() {
+    const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="${dark ? "#181817" : "#faf9f6"}" rx="6"/><path fill="${ink}" fill-rule="evenodd" d="M0 26 14 6H25a7 7 0 0 1 0 14H21V26H16V22H8L5 26ZM11 18H16V11ZM21 16H24a3 3 0 0 0 0-6H21Z"/><circle fill="${blue}" cx="26" cy="24" r="${radii.shift()}"/></svg>`;
+    favicon.href = "data:image/svg+xml," + encodeURIComponent(icon);
+    if (radii.length) iconTimer = setTimeout(frame, 125);
+  }
+  frame();
+}
+updateBrand(false);
+function switchTheme() {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  this.setAttribute("aria-pressed", root.dataset.theme === "dark");
   try {
     localStorage.theme = root.dataset.theme;
   } catch {}
+  updateBrand(true);
   draw();
+}
+themeButton.onclick = () => {
+  if (document.startViewTransition && !motion.matches) {
+    document.startViewTransition(switchTheme);
+  } else switchTheme();
 };
 
 const technologies = $(".technologies");
@@ -518,3 +379,44 @@ document.addEventListener("keydown", (event) => {
     technologies.querySelectorAll("button:is(:hover, :focus-visible)").forEach(button => button.classList.add("dismissed"));
   }
 });
+
+// Keep the navigation in sync with scrolling, deep links and the expanded grid.
+const header = $("header");
+const mobileNav = matchMedia("(max-width: 760px)");
+const sections = Array.from(header.querySelectorAll('nav a[href^="#"]'), link => ({
+  link,
+  section: $(link.hash),
+}));
+let previousY = window.scrollY;
+let currentLink;
+
+const progress = $(".reading-progress");
+function updateHeader() {
+  const maxY = document.documentElement.scrollHeight - innerHeight;
+  const y = Math.max(0, Math.min(scrollY, maxY));
+  progress.style.transform = `scaleX(${maxY > 0 ? y / maxY : 0})`;
+  const active = sections.findLast(({ section }) =>
+    section.getBoundingClientRect().top <= Math.max(84, innerHeight * 0.22) &&
+    section.getBoundingClientRect().bottom > Math.max(84, innerHeight * 0.22)
+  )?.link;
+
+  if (active !== currentLink) {
+    currentLink?.removeAttribute("aria-current");
+    active?.setAttribute("aria-current", "location");
+    currentLink = active;
+  }
+  header.classList.toggle("compact", y >= 80);
+  if (!mobileNav.matches || y < 140) {
+    header.classList.remove("retracted");
+  } else if (Math.abs(y - previousY) >= 5) {
+    header.classList.toggle("retracted", y > previousY);
+  } else {
+    return;
+  }
+  previousY = y;
+}
+window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("resize", updateHeader);
+window.addEventListener("pageshow", updateHeader);
+new ResizeObserver(updateHeader).observe($("main"));
+updateHeader();
