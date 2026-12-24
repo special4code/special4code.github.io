@@ -107,8 +107,8 @@ footer,
 header {
   height: 104px;
 }
-.logo {
-  margin-left: -4px;
+.logo img {
+  height: auto;
 }
 nav {
   gap: 36px;
@@ -137,8 +137,9 @@ footer svg {
   width: 24px;
   height: 24px;
 }
-[data-theme="dark"] .logo {
-  filter: invert(1) grayscale(1);
+:root:not([data-theme="dark"]) .logo img:last-child,
+[data-theme="dark"] .logo img:first-child {
+  display: none;
 }
 .sun,
 [data-theme="dark"] .moon {
@@ -449,7 +450,7 @@ button:active {
     height: 78px;
   }
   .logo img {
-    width: 55px;
+    width: 48px;
   }
   nav {
     gap: 20px;
@@ -582,5 +583,66 @@ dialog .visit:hover {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - 19px);
+  }
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 6%;
+}
+.skills h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.skills svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--blue);
+  transition: transform 0.22s;
+}
+@media (hover: hover) {
+  .skills div:hover svg {
+    transform: translateY(-3px);
+  }
+}
+#expertise p {
+  font-size: clamp(16px, 1.25vw, 18px);
+  max-width: none;
+  margin: 0;
+}
+#expertise .aviation {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 760px) {
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+@media (max-width: 420px) {
+  nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 370px) {
+  nav {
+    gap: 11px;
+    font-size: 13px;
+  }
+  nav a svg {
+    display: none;
+  }
+  .logo img {
+    width: 40px;
   }
 }

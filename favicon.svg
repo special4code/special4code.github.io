@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .letters { fill: #191918 }
+    .dot { fill: #214fff }
+    @media (prefers-color-scheme: dark) {
+      .letters { fill: #fbfaf4 }
+      .dot { fill: #809bff }
+    }
+  </style>
+  <path class="letters" fill-rule="evenodd" d="M0 26 14 6H25a7 7 0 0 1 0 14H21V26H16V22H8L5 26ZM11 18H16V11ZM21 16H24a3 3 0 0 0 0-6H21Z"/>
+  <circle class="dot" cx="26" cy="24" r="2.5"/>
+</svg>
