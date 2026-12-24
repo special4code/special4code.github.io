@@ -644,7 +644,7 @@ dialog .visit:hover {
   flex-shrink: 0;
 }
 @media (min-width: 761px) {
-  .card:last-child:nth-child(odd) {
+  .card.unpaired {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - 19px);
@@ -1101,5 +1101,199 @@ kbd,
   #results [role="option"] {
     padding-inline: 8px;
     font-size: 14px;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -6px 0 32px;
+}
+.filters button {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 0 18px;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 550;
+}
+.filters span {
+  font-size: 13px;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+.filters [aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.filters button:hover {
+  border-color: currentColor;
+}
+#details {
+  width: min(1120px, 94vw);
+  padding: 0;
+  overflow: hidden;
+}
+#details[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 90dvh;
+}
+.project-head,
+.project-controls {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: 12px 26px;
+  gap: 18px;
+}
+.project-head {
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+#project-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+#details .close {
+  position: static;
+  margin-left: auto;
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+#details .close svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+.project-controls {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+.project-controls button {
+  gap: 10px;
+}
+.project-controls svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease;
+}
+@media (hover: hover) {
+  .project-controls button:hover,
+  #details .close:hover {
+    transform: none;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #previous:hover svg {
+    transform: translateX(-4px);
+  }
+  #next:hover svg {
+    transform: translateX(4px);
+  }
+}
+#project-body {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.project-image {
+  display: grid;
+  place-items: center;
+  padding: 7%;
+  min-width: 0;
+}
+.project-image img {
+  display: block;
+  aspect-ratio: 1.415;
+  object-fit: contain;
+  border-radius: 7px;
+  box-shadow: 0 14px 38px #0002;
+}
+.project-copy {
+  padding: clamp(26px, 3vw, 44px);
+}
+#details h2 {
+  margin: 10px 0 18px;
+  font-size: clamp(30px, 3vw, 44px);
+}
+#details p {
+  font-size: 17px;
+  margin: 0;
+}
+#details dl {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
+}
+#details dt {
+  font-size: 14px;
+  color: var(--soft);
+}
+#details dd {
+  font-size: 16px;
+  margin: 3px 0 0;
+}
+#details .visit {
+  margin: 14px 0 -8px;
+}
+@media (max-width: 900px) {
+  #details {
+    width: min(620px, 94vw);
+  }
+  #project-body {
+    display: block;
+  }
+  .project-image {
+    padding: 5%;
+  }
+  .project-copy {
+    padding: 24px;
+  }
+  .project-controls,
+  .project-head {
+    padding: 8px 18px;
+  }
+  .filters {
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+  .filters button {
+    padding: 0 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}
+@media (max-width: 480px) {
+  #details p,
+  #details dd {
+    font-size: 16px;
+  }
+  #details small {
+    font-size: 14px;
+  }
+  .project-copy {
+    padding: 20px;
+  }
+  .project-image {
+    padding: 4% 9%;
+  }
+  #details dl {
+    margin-top: 14px;
+    padding-top: 14px;
+    gap: 10px;
+  }
+  .filters button {
+    padding: 0 10px;
   }
 }

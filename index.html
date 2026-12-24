@@ -187,6 +187,7 @@
         <h2>
           <svg><use href="#star" /></svg>Selected work
         </h2>
+        <div class="filters" role="group" aria-label="Filter projects"></div>
         <div class="grid"></div>
         <button class="more" aria-expanded="false">
           Show more projects <b>+</b>
@@ -401,14 +402,42 @@
       <a href="#top">Back to top ↑</a>
     </footer>
     <dialog id="details" aria-labelledby="project">
-      <button class="circle close" aria-label="Close project">×</button>
-      <h2 id="project"></h2>
-      <small></small>
-      <p></p>
-      <a class="visit" hidden target="_blank" rel="noopener noreferrer"
-        >Visit website <svg><use href="#arrow" /></svg
-      ></a>
-      <img alt="" />
+      <div class="project-head">
+        <span id="project-group"></span>
+        <span id="project-count" aria-live="polite"></span>
+        <button class="circle close" aria-label="Close project" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="project-body">
+        <div class="project-image"><img alt="" draggable="false" /></div>
+        <div class="project-copy">
+          <small class="meta"></small>
+          <h2 id="project" aria-live="polite"></h2>
+          <p></p>
+          <dl>
+            <div><dt>My role</dt><dd id="project-role"></dd></div>
+            <div><dt>Project highlights</dt><dd id="project-highlights"></dd></div>
+          </dl>
+          <a class="visit" hidden target="_blank" rel="noopener noreferrer">Visit website <svg><use href="#arrow" /></svg></a>
+        </div>
+      </div>
+      <div class="project-controls">
+        <button id="previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12H3m7-7-7 7 7 7" />
+          </svg>
+          Previous
+        </button>
+        <button id="next">
+          Next
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12h18m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
     </dialog>
     <dialog id="palette" aria-label="Quick actions">
       <div class="query">

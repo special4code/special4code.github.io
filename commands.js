@@ -110,7 +110,7 @@
       palette.close();
       return;
     }
-    document.querySelector("#details").close();
+    closeProject();
     input.value = "";
     palette.showModal();
     filter();

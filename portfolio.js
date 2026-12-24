@@ -34,7 +34,7 @@ const projects = [
     "Web application, API",
     2022,
     "#abc9e1",
-    "JetASAP connects travelers directly with private jet operators. I built the public website and the web app where travelers could compare charter options and look for empty-leg flights. I also helped design the database and build the API behind the app.",
+    "I built JetASAP’s public site and web app so travelers could find private flights directly through charter operators. I also helped design the database and build the API behind the app.",
   ],
   [
     "Choovie Rentals",
@@ -42,7 +42,7 @@ const projects = [
     "Subscription platform",
     2023,
     "#e8b59a",
-    "Choovie is a movie rental service for people who still like to watch films on disc. I built the subscription site where members browse the catalog and line up the movies they want to watch next. Their picks arrive by mail on Blu-ray or 4K UHD.",
+    "Choovie rents movies by mail. I built the subscription site where members choose what to watch next and set the order their discs arrive in.",
   ],
   [
     "Mihano Momosa",
@@ -50,7 +50,7 @@ const projects = [
     "E-commerce",
     2020,
     "#d7cfc0",
-    "For Serbian fashion label Mihano Momosa, I built an online store around the collection photography. Visitors can explore a collection, take a closer look at individual pieces and buy them on the site. I handled the product catalog and integrated the payment gateway.",
+    "I built an online store for Serbian fashion label Mihano Momosa. The collection photography doubles as a way to shop, taking visitors from a full look to the individual pieces they can buy.",
   ],
   [
     "Keramika Jovanović",
@@ -58,7 +58,7 @@ const projects = [
     "Web and mobile development",
     2026,
     "#afc5b4",
-    "I worked on the Keramika Jovanović website, web app and mobile app. On the site, customers can start with photos of finished bathrooms or go straight to the catalog to compare tiles, taps and shower enclosures before visiting a showroom.",
+    "I worked on Keramika Jovanović’s website and apps. Customers can start with a finished bathroom they like or go straight to comparing tiles, taps and shower enclosures before a showroom visit.",
   ],
   [
     "Sparrow Jets",
@@ -66,7 +66,7 @@ const projects = [
     "Web and mobile development",
     2023,
     "#d2c6b7",
-    "Sparrow Jets arranges private flights. Alongside the public website, I built web and mobile apps for three groups involved in a charter: the clients booking flights, the operators supplying aircraft and Sparrow’s management team.",
+    "I built Sparrow Jets’ public website and the web and mobile apps used by the people on both sides of a private flight booking.",
   ],
   [
     "TaxPilot",
@@ -90,7 +90,7 @@ const projects = [
     "Product website",
     2022,
     "#c4d3ba",
-    "I built Leevi Health’s product website and a German-language blog for parents. The homepage leads with the newest article. Parents looking for advice on feeding, child development or safety at home can browse by topic or search the archive directly.",
+    "I built Leevi Health’s product site and a German-language blog where parents can find advice on feeding, child development and safety at home.",
   ],
   [
     "Merryl Tengesdal",
@@ -152,7 +152,7 @@ const projects = [
     "Website",
     2024,
     "#e1b5a6",
-    "Event organizers can watch Blaze on stage, browse her keynote topics and check availability. The site also tells the story of her years flying F-16s.",
+    "Event organizers can see former F-16 pilot Caroline “Blaze” Jensen on stage and decide which of her talks fits their audience.",
     "https://blazejensen.com/",
   ],
   [
@@ -215,7 +215,7 @@ const projects = [
     "Careers page",
     2022,
     "#a5d3e6",
-    "I built the careers page for Breeze Airways. Pilots, flight attendants and tech staff can explore their teams and go straight to open positions.",
+    "I built the careers page for Breeze Airways so candidates could explore what it’s like to work in the cockpit, in the cabin or on the ground.",
     "https://jobs.flybreeze.com/",
   ],
   [
@@ -260,7 +260,7 @@ const projects = [
     "Website",
     2021,
     "#bbc6cd",
-    "I built the online home of Luxury Guide USA. Readers can explore South Florida neighborhoods, browse interiors and find local designers in the magazine’s directory.",
+    "I built the web edition of Luxury Guide USA so readers could find the people and places behind the South Florida homes featured in the magazine.",
     "https://luxuryguideusa.com/",
   ],
 ];
@@ -270,51 +270,258 @@ const aviationProjects = new Set([
 ]);
 const dialog = $("#details");
 projects.sort(([, , , yearA], [, , , yearB]) => yearB - yearA);
-projects.forEach(([name, file, role, year, color, story, url], i) => {
+const apps = new Set(["jetasap", "sparrow_jets", "kj", "choovie"]);
+const stores = new Set(["mihano", "choovie", "kj", "jackbry"]);
+const categories = {
+  All: () => true,
+  Aviation: (file) => aviationProjects.has(file),
+  "Web Apps": (file) => apps.has(file),
+  Websites: (file) => !apps.has(file) && !stores.has(file),
+  eCommerce: (file) => stores.has(file),
+};
+
+const highlights = {
+  jetasap: "Charter comparisons · Empty-leg flight search",
+  choovie: "Movie catalog · Personal rental queues · Blu-ray and 4K UHD formats",
+  mihano: "Shoppable collections · Product detail pages · Payment gateway",
+  kj: "Bathroom inspiration gallery · Product catalog across multiple categories",
+  sparrow_jets: "Separate workflows for charter clients, aircraft operators and managers",
+  taxpilot: "App feature walkthrough · Email signup for launch updates",
+  irisjets: "Editable leasing information · Updated page layouts",
+  leevi: "Latest article on the homepage · Topic browsing · Archive search",
+  merryl: "Speaking engagements · Memoir page · Merchandise shop",
+  ffg: "Aircraft overview · Ground infrastructure overview",
+  lilo: "Podcast playback · Essay archive · Coaching options",
+  epicelya: "Research overview · Drug development pipeline",
+  homebuyer: "Fixed-fee comparison · Individual services and full purchase support",
+  theresa: "Pilot biography · Press coverage · Speaking inquiries",
+  blaze: "Keynote videos · Speaker media kit · Availability requests",
+  autonomous: "Work in aviation, defense and space · Leadership insights",
+  evolve: "Separate paths for personal transfers and business currency risk",
+  ld: "Flight scheduling services · Podcast library · Training resources",
+  hellay: "Ingredient catalog · Custom powder blending and manufacturing services",
+  shaesta: "Solo flight story · Podcast episodes · Aviation outreach",
+  cfonj: "Local advocacy campaigns · Volunteer recruitment for voter outreach",
+  breeze: "Department navigation · Direct links to open positions",
+  dream: "Designer collections · Material guides by room type",
+  jackbry: "Retail stockists · Custom product inquiries for restaurants",
+  aero: "Aircraft appraisal services · Valuation FAQ · Appraiser contact",
+  ontruck: "Campaign gallery · Truck advertising design examples",
+  lgusa: "Neighborhood guides · Interior design features · Local designer directory",
+};
+const roles = {
+  jetasap: "Full-stack development, database and API design",
+  kj: "Website, web app and mobile development",
+  sparrow_jets: "Website, web app and mobile development",
+  choovie: "Subscription platform development",
+  irisjets: "HTML to WordPress migration",
+  mihano: "Store development and payment integration",
+  leevi: "Product site and blog development",
+  breeze: "Careers page development",
+  dream: "Product catalog development",
+  taxpilot: "Landing page development",
+};
+const slugs = {
+  kj: "keramika-jovanovic",
+  ffg: "future-flight-global",
+  ld: "ld-aviation",
+  aero: "aeronautical-systems",
+  lgusa: "luxury-guide-usa",
+  jackbry: "jack-and-bry",
+  sparrow_jets: "sparrow-jets",
+  mihano: "mihano-momosa",
+  choovie: "choovie-rentals",
+  blaze: "caroline-blaze-jensen",
+  merryl: "merryl-tengesdal",
+  shaesta: "shaesta-waiz",
+  theresa: "theresa-claiborne",
+  lilo: "cathyrine-lilo-armandie",
+  breeze: "breeze-airways",
+  dream: "dream-prints",
+  irisjets: "iris-jets",
+  leevi: "leevi-health",
+};
+const grid = $(".grid");
+const more = $(".more");
+let category = "All",
+  expanded = false,
+  current,
+  collection;
+const entries = projects.map(([name, file, role, year, color, story, url]) => {
   const button = document.createElement("button");
   button.className = "card";
-  button.hidden = i >= 4;
   button.setAttribute("aria-haspopup", "dialog");
-  const metadata = [role, aviationProjects.has(file) && "Aviation", year].filter(Boolean).join(" · ");
+  const metadata = [role, aviationProjects.has(file) && "Aviation", year]
+    .filter(Boolean)
+    .join(" · ");
   button.innerHTML = `<span class="frame" style="--color:${color}"><img src="media/thumbs/${file}.webp" decoding="async" loading="lazy" alt=""></span><span class="label">${name}<svg><use href="#arrow"/></svg></span><small>${metadata}</small>`;
-  button.onclick = () => {
-    $("#project").textContent = name;
-    $("#details small").textContent = metadata;
-    $("#details p").textContent = story;
-    $("#details img").src = "media/" + file + ".webp";
-    $("#details img").alt = name + " website";
-    const link = $("#details .visit");
-    link.hidden = !url;
-    if (url) link.href = url;
-    else link.removeAttribute("href");
-    dialog.showModal();
-    dialog.scrollTop = 0;
+  grid.append(button);
+  const entry = {
+    name,
+    file,
+    color,
+    story,
+    url,
+    button,
+    metadata,
+    hash: "#project/" + (slugs[file] || file),
   };
-  $(".grid").append(button);
+  button.onclick = () => openProject(entry);
+  return entry;
 });
-$(".close").onclick = () => dialog.close();
-dialog.onclick = (e) => {
-  const box = dialog.getBoundingClientRect();
-  if (
-    e.clientX < box.left ||
-    e.clientX > box.right ||
-    e.clientY < box.top ||
-    e.clientY > box.bottom
-  )
-    dialog.close();
-};
-$(".more").onclick = function () {
-  const expand = this.getAttribute("aria-expanded") === "false";
-  this.setAttribute("aria-expanded", String(expand));
-  this.innerHTML = expand
+const matching = (key) =>
+  entries.filter((entry) => categories[key](entry.file));
+const filters = Object.keys(categories).map((key) => {
+  const button = document.createElement("button");
+  button.innerHTML = `${key} <span>${matching(key).length}</span>`;
+  button.onclick = () => {
+    if (category === key) return;
+    category = key;
+    expanded = false;
+    renderWork(true);
+  };
+  $(".filters").append(button);
+  return button;
+});
+function renderWork(animate = false) {
+  const list = matching(category);
+  const visible = category === "All" && !expanded ? list.slice(0, 4) : list;
+  filters.forEach((btn, i) =>
+    btn.setAttribute("aria-pressed", Object.keys(categories)[i] === category),
+  );
+  for (const { button } of entries) {
+    button.hidden = true;
+    button.classList.remove("unpaired");
+  }
+  visible.forEach(({ button }, i) => {
+    button.hidden = false;
+    if (animate && !motion.matches)
+      button.animate(
+        [
+          { opacity: 0, translate: "0 8px" },
+          { opacity: 1, translate: "0 0" },
+        ],
+        { duration: 220, delay: Math.min(i, 4) * 32, fill: "backwards" },
+      );
+  });
+  if (visible.length % 2) visible.at(-1).button.classList.add("unpaired");
+  more.hidden = category !== "All";
+  more.setAttribute("aria-expanded", expanded);
+  more.innerHTML = expanded
     ? "Show fewer projects <b>−</b>"
     : "Show more projects <b>+</b>";
-  document
-    .querySelectorAll(".card:nth-child(n+5)")
-    .forEach((card) => (card.hidden = !expand));
-  if (expand) $(".card:nth-child(5)").focus({ preventScroll: true });
-  else this.scrollIntoView({ block: "center" });
+}
+more.onclick = () => {
+  expanded = !expanded;
+  renderWork();
+  if (expanded) entries[4].button.focus({ preventScroll: true });
+  else more.scrollIntoView({ block: "center" });
 };
+renderWork();
+
+const counter = $("#project-count");
+const link = $("#details .visit");
+const panel = $("#project-body");
+const number = (n) => String(n).padStart(2, "0");
+function showEntry(entry, direction = 0) {
+  current = entry;
+  const { name, file, color, metadata, story, url } = entry;
+  $("#project").textContent = name;
+  $("#details .meta").textContent = metadata;
+  $("#details p").textContent = story;
+  $("#project-role").textContent = roles[file] || "Website development";
+  $("#project-highlights").textContent = highlights[file];
+  const shot = $("#details img");
+  shot.src = "media/" + file + ".webp";
+  shot.alt = name + " website";
+  $(".project-image").style.backgroundColor = color;
+  link.hidden = !url;
+  if (url) link.href = url;
+  else link.removeAttribute("href");
+  counter.textContent =
+    number(collection.indexOf(entry) + 1) + " / " + number(collection.length);
+  $("#project-group").textContent =
+    collection === entries ? "All projects" : category;
+  if (!dialog.open) dialog.showModal();
+  panel.scrollTop = 0;
+  if (direction && !motion.matches)
+    panel.animate(
+      [
+        { opacity: 0.45, translate: direction * 14 + "px 0" },
+        { opacity: 1, translate: "0 0" },
+      ],
+      { duration: 180 },
+    );
+}
+function openProject(entry, fromHash = false) {
+  const list = matching(category);
+  collection = category === "All" || !list.includes(entry) ? entries : list;
+  if (!fromHash) history.pushState({ project: true }, "", entry.hash);
+  showEntry(entry);
+}
+function step(direction) {
+  const i =
+    (collection.indexOf(current) + direction + collection.length) %
+    collection.length;
+  history.replaceState(history.state, "", collection[i].hash);
+  showEntry(collection[i], direction);
+}
+function syncProject() {
+  const entry = entries.find((item) => item.hash === location.hash);
+  if (entry) openProject(entry, true);
+  else dialog.close();
+}
+function closeProject() {
+  if (!dialog.open) return;
+  dialog.close();
+  if (history.state?.project) history.back();
+  else {
+    history.replaceState(null, "", "#work");
+    $("#work").scrollIntoView({ behavior: "instant" });
+  }
+}
+window.addEventListener("hashchange", syncProject);
+syncProject();
+$("#previous").onclick = () => step(-1);
+$("#next").onclick = () => step(1);
+$(".close").onclick = closeProject;
+dialog.oncancel = (e) => {
+  e.preventDefault();
+  closeProject();
+};
+dialog.onclick = (e) => {
+  if (e.target === dialog) closeProject();
+};
+dialog.onkeydown = (e) => {
+  if (e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    e.preventDefault();
+    step(e.key === "ArrowRight" ? 1 : -1);
+  }
+};
+let swipe;
+panel.addEventListener(
+  "touchstart",
+  (e) => {
+    swipe = e.touches.length === 1 ? e.touches[0] : null;
+  },
+  { passive: true },
+);
+panel.addEventListener("touchcancel", () => {
+  swipe = null;
+});
+panel.addEventListener(
+  "touchend",
+  (e) => {
+    if (!swipe) return;
+    const dx = e.changedTouches[0].clientX - swipe.clientX;
+    const dy = e.changedTouches[0].clientY - swipe.clientY;
+    swipe = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6)
+      step(dx < 0 ? 1 : -1);
+  },
+  { passive: true },
+);
 
 const root = document.documentElement;
 const themeButton = $("#theme");
