@@ -646,3 +646,63 @@ dialog .visit:hover {
     width: 40px;
   }
 }
+
+.technologies {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  justify-items: center;
+  gap: 14px 0;
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.technologies button {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+}
+.technologies img {
+  filter: brightness(0);
+  opacity: .68;
+  transition: filter .2s, opacity .2s;
+}
+[data-theme="dark"] .technologies img {
+  filter: brightness(0) invert(1);
+}
+.technologies button:is(:hover, :focus-visible, .active) img {
+  filter: none;
+  opacity: 1;
+}
+[data-theme="dark"] .technologies img[src$="nextdotjs.svg"] {
+  filter: invert(1);
+}
+.technologies span {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  z-index: 1;
+  white-space: nowrap;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 6px 11px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 550;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .16s;
+}
+.technologies button:is(:hover, :focus-visible, .active):not(.dismissed) span {
+  visibility: visible;
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .technologies { grid-template-columns: repeat(6, 1fr); }
+}
+@media (max-width: 480px) {
+  .technologies { grid-template-columns: repeat(4, 1fr); }
+  .technologies img { width: 28px; height: 28px; }
+  .technologies button:nth-child(4n+1) span { left: 0; }
+  .technologies button:nth-child(4n) span { right: 0; }
+}

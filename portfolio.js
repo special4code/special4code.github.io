@@ -100,7 +100,7 @@ const projects = [
     "Website",
     2025,
     "#b8aece",
-    "I brought Lilo’s podcast Lies My Ego Told Me, her Substack essays and details on working with her together on one site.",
+    "I built a site for combat aviator and coach Cathyrine “Lilo” Armandie where visitors can listen to her podcast Lies My Ego Told Me, read her essays and explore coaching options.",
     "https://liesmyego.com/",
   ],
   [
@@ -248,6 +248,10 @@ const projects = [
     "https://luxuryguideusa.com/",
   ],
 ];
+const aviationProjects = new Set([
+  "merryl", "ffg", "lilo", "theresa", "blaze", "ld", "shaesta",
+  "irisjets", "sparrow_jets", "jetasap", "breeze", "aero",
+]);
 const dialog = $("dialog");
 projects.sort(([, , , yearA], [, , , yearB]) => yearB - yearA);
 projects.forEach(([name, file, role, year, color, story, url], i) => {
@@ -255,10 +259,11 @@ projects.forEach(([name, file, role, year, color, story, url], i) => {
   button.className = "card";
   button.hidden = i >= 4;
   button.setAttribute("aria-haspopup", "dialog");
-  button.innerHTML = `<span class="frame" style="--color:${color}"><img src="media/${file}.webp" loading="lazy" alt=""></span><span class="label">${name}<svg><use href="#arrow"/></svg></span><small>${role} · ${year}</small>`;
+  const metadata = [role, aviationProjects.has(file) && "Aviation", year].filter(Boolean).join(" · ");
+  button.innerHTML = `<span class="frame" style="--color:${color}"><img src="media/${file}.webp" loading="lazy" alt=""></span><span class="label">${name}<svg><use href="#arrow"/></svg></span><small>${metadata}</small>`;
   button.onclick = () => {
     $("#project").textContent = name;
-    $("dialog small").textContent = role + " · " + year;
+    $("dialog small").textContent = metadata;
     $("dialog p").textContent = story;
     $("dialog img").src = "media/" + file + ".webp";
     $("dialog img").alt = name + " website";
@@ -472,3 +477,32 @@ $("#theme").onclick = function () {
   } catch {}
   draw();
 };
+
+const technologies = $(".technologies");
+function hideTechnology() {
+  technologies.querySelector(".active")?.classList.remove("active");
+}
+technologies.querySelectorAll("button").forEach((button) => {
+  const reset = () => button.classList.remove("dismissed");
+  button.addEventListener("pointerenter", reset);
+  button.addEventListener("focus", reset);
+  button.addEventListener("blur", hideTechnology);
+  button.addEventListener("click", () => {
+    const open = !button.classList.contains("active");
+    hideTechnology();
+    button.classList.toggle("active", open);
+    button.classList.toggle("dismissed", !open);
+  });
+  button.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") hideTechnology();
+  });
+});
+document.addEventListener("pointerdown", (event) => {
+  if (!technologies.contains(event.target)) hideTechnology();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    hideTechnology();
+    technologies.querySelectorAll("button:is(:hover, :focus-visible)").forEach(button => button.classList.add("dismissed"));
+  }
+});
