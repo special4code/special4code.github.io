@@ -103,6 +103,23 @@ const projects = [
     "https://merryltengesdal.com/",
   ],
   [
+    "Experience Aviation",
+    "experience-aviation",
+    "Website",
+    2025,
+    "#d5b7aa",
+    "I built a website for Captain Barrington Irving’s nonprofit. Families can explore hands-on aviation programs, and sponsors can use the scholarship form to help fund a student’s training.",
+  ],
+  [
+    "Literary Aviatrix",
+    "literary-aviatrix",
+    "Website",
+    2025,
+    "#a7cece",
+    "I built a website for readers interested in women in aviation. They can browse the book catalog, listen to interviews with the authors and find the next book club pick.",
+    "https://literaryaviatrix.com/",
+  ],
+  [
     "Future Flight Global",
     "ffg",
     "Website",
@@ -137,6 +154,15 @@ const projects = [
     "#b9c7b3",
     "Homebuyers in England and Wales can compare fixed fees and decide whether they need help with one step or the entire purchase.",
     "https://homebuyer.agency/",
+  ],
+  [
+    "Sarah Kalmeta",
+    "sarah-kalmeta",
+    "Website",
+    2025,
+    "#a0b5c5",
+    "I built Sarah Kalmeta’s website for event organizers looking for a keynote speaker or host. Her background in aviation gives context to her talks on how teams communicate and make decisions under pressure.",
+    "https://sarahkalmeta.com/",
   ],
   [
     "Theresa Claiborne",
@@ -266,7 +292,7 @@ const projects = [
   ],
 ];
 const aviationProjects = new Set([
-  "merryl", "ffg", "lilo", "theresa", "blaze", "ld", "shaesta",
+  "experience-aviation", "literary-aviatrix", "merryl", "ffg", "lilo", "sarah-kalmeta", "theresa", "blaze", "ld", "shaesta",
   "irisjets", "sparrow_jets", "jetasap", "breeze", "aero",
 ]);
 const dialog = $("#details");
@@ -282,6 +308,8 @@ const categories = {
 };
 
 const highlights = {
+  "literary-aviatrix": "Book catalog · Podcast episodes and show notes · Book club",
+  "experience-aviation": "Student and adult programs · Scholarship funding form · News and press",
   jetasap: "Charter comparisons · Empty-leg flight search",
   choovie: "Movie catalog · Personal rental queues · Blu-ray and 4K UHD formats",
   mihano: "Shoppable collections · Product detail pages · Payment gateway",
@@ -295,6 +323,7 @@ const highlights = {
   lilo: "Podcast playback · Essay archive · Coaching options",
   epicelya: "Research overview · Drug development pipeline",
   homebuyer: "Fixed-fee comparison · Individual services and full purchase support",
+  "sarah-kalmeta": "Speaker profile · Keynotes and event hosting · Contact link",
   theresa: "Pilot biography · Press coverage · Speaking inquiries",
   blaze: "Keynote videos · Speaker media kit · Availability requests",
   autonomous: "Work in aviation, defense and space · Leadership insights",
@@ -355,7 +384,7 @@ const entries = projects.map(([name, file, role, year, color, story, url]) => {
   const metadata = [role, aviationProjects.has(file) && "Aviation", year]
     .filter(Boolean)
     .join(" / ");
-  const preview = ["kj","merryl","ffg","lilo"].includes(file)
+  const preview = ["kj","merryl","experience-aviation","literary-aviatrix","ffg","lilo","sarah-kalmeta"].includes(file)
     ? `srcset="media/small/thumbs-${file}.webp 520w, media/thumbs/${file}.webp 760w" sizes="(max-width:760px) 77vw, 510px"`
     : "";
   button.innerHTML = `<span class="frame" style="--color:${color}"><img width="760" height="536" ${preview} src="media/thumbs/${file}.webp" decoding="async" loading="lazy" alt=""></span><span class="label">${name}<svg><use href="#arrow"/></svg></span><small>${metadata}</small>`;
